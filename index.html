@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A&A Solutions – AI Services for Baltic SMEs</title>
+  <meta name="description" content="A&A Solutions helps Baltic SMEs like dental clinics deploy AI SupportBots, smart scheduling, and workflow automation to grow faster." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://assets.calendly.com" />
+  <link rel="preconnect" href="https://client.crisp.chat" />
+  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
+  <style>
+    :root{
+      --bg: #0b1220;          /* deep navy */
+      --card: #111827;        /* slate-900 */
+      --muted: #9ca3af;       /* gray-400 */
+      --text: #e5e7eb;        /* gray-200 */
+      --brand: #0ea5e9;       /* sky-500 */
+      --brand-2: #22d3ee;     /* cyan-400 */
+      --accent: #a78bfa;      /* violet-400 */
+      --ok: #34d399;          /* emerald-400 */
+      --warn: #f59e0b;        /* amber-500 */
+      --danger: #f87171;      /* rose-400 */
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background:linear-gradient(180deg,var(--bg),#0c1324 40%,#0f172a); color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.7);backdrop-filter: blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand svg{width:38px;height:38px}
+    .brand-name{font-weight:700;letter-spacing:.4px}
+    .lang-select{display:flex;align-items:center;gap:8px}
+    select{background:#0b1220;border:1px solid rgba(255,255,255,.1);color:var(--text);padding:8px 12px;border-radius:10px}
+    .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#04111e;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);border:none;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.14)}
+    .btn.small{padding:8px 12px;border-radius:10px;font-weight:600}
+    .hero{padding:56px 0 28px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px}
+    .card{background:linear-gradient(180deg,rgba(17,24,39,.7),rgba(17,24,39,.55));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card.pad{padding:28px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .kpi{padding:16px;border-radius:14px;background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.06)}
+    h1{font-size:42px;line-height:1.15;margin:0 0 10px}
+    h2{font-size:28px;margin:0 0 8px}
+    p{color:var(--muted);line-height:1.7}
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .pill{font-size:12px;color:#0b1220;background:linear-gradient(135deg,var(--ok),#93c5fd);display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700}
+    .feature{padding:18px;border-radius:16px;background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.06)}
+    .feature h3{margin:0 0 6px}
+    .list{padding-left:18px}
+    .faq-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;background:rgba(2,6,23,.45)}
+    .faq-item summary{cursor:pointer;font-weight:700}
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(2,6,23,.6);color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+    footer{margin-top:36px;padding:28px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+    .sticky-book{position:fixed;right:18px;bottom:18px;z-index:40}
+    /* prevent overlap with Crisp widget (usually bottom-right). Place book button slightly above */
+    .sticky-book .btn{padding:14px 16px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid, .contact, .grid.cols-3, .grid.cols-2{grid-template-columns:1fr}
+      h1{font-size:34px}
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="A&A Solutions">
+        <!-- Lightweight SVG logo (editable in-place) -->
+        <svg viewBox="0 0 64 64" role="img" aria-label="A&A Solutions logo" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g1)" opacity=".18"/>
+          <path d="M18 44l7-20c.7-2 3.3-2 4 0l7 20m-4-10h-10" stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="46" cy="23" r="6" fill="none" stroke="#a78bfa" stroke-width="3"/>
+          <circle cx="46" cy="23" r="2.6" fill="#a78bfa"/>
+        </svg>
+        <div class="brand-name">A&A Solutions</div>
+      </div>
+      <div class="lang-select">
+        <label for="lang" style="color:var(--muted);font-size:14px" data-i18n="label.language">Language</label>
+        <select id="lang" aria-label="Language switcher">
+          <option value="en">EN</option>
+          <option value="lt">LT</option>
+          <option value="lv">LV</option>
+          <option value="et">EST</option>
+          <option value="ru">RU</option>
+        </select>
+        <a class="btn small" id="bookTop" href="#book" data-i18n="cta.book">Book appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="card pad">
+          <span class="pill" data-i18n="hero.pill">Built for Baltic SMEs</span>
+          <h1 data-i18n="hero.title">AI that turns browsers into bookings</h1>
+          <p data-i18n="hero.copy">We deploy smart SupportBots, frictionless scheduling, and automation so clinics and service businesses grow with less effort.</p>
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <a class="btn" href="#solutions" data-i18n="cta.viewSolutions">View solutions</a>
+            <a class="btn secondary" href="#contact" data-i18n="cta.contact">Contact us</a>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <div style="font-weight:800;font-size:22px">+38%</div>
+              <div style="color:var(--muted)" data-i18n="kpi.leads">More inbound leads</div>
+            </div>
+            <div class="kpi">
+              <div style="font-weight:800;font-size:22px">24/7</div>
+              <div style="color:var(--muted)" data-i18n="kpi.availability">Instant patient replies</div>
+            </div>
+            <div class="kpi">
+              <div style="font-weight:800;font-size:22px">-40%</div>
+              <div style="color:var(--muted)" data-i18n="kpi.admin">Less admin time</div>
+            </div>
+          </div>
+        </div>
+        <div class="card pad" aria-label="Demo illustration">
+          <h2 style="margin-bottom:6px" data-i18n="hero.demoTitle">What we set up for you</h2>
+          <div class="grid cols-2">
+            <div class="feature">
+              <h3>SupportBot</h3>
+              <p class="muted" data-i18n="features.bot">Answers questions, captures leads, and hands off to humans when needed.</p>
+            </div>
+            <div class="feature">
+              <h3 data-i18n="features.calendarTitle">Smart Calendar</h3>
+              <p class="muted" data-i18n="features.calendar">Patients book in seconds; reminders reduce no‑shows.</p>
+            </div>
+            <div class="feature">
+              <h3 data-i18n="features.automationTitle">Automation</h3>
+              <p class="muted" data-i18n="features.automation">From intake to follow‑ups—repeat tasks handled automatically.</p>
+            </div>
+            <div class="feature">
+              <h3>Analytics</h3>
+              <p class="muted" data-i18n="features.analytics">See conversion rates and ROI at a glance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section id="solutions" class="container" style="padding:18px 0">
+      <h2 data-i18n="solutions.title">Solutions</h2>
+      <p data-i18n="solutions.copy">Launch in days, not months. Each package is tailored for Baltic languages and regulations.</p>
+      <div class="grid cols-3" style="margin-top:12px">
+        <div class="card pad">
+          <h3 data-i18n="solutions.bot.title">AI SupportBot</h3>
+          <ul class="list">
+            <li data-i18n="solutions.bot.li1">Trains on your website and docs</li>
+            <li data-i18n="solutions.bot.li2">Answers pricing, services, directions</li>
+            <li data-i18n="solutions.bot.li3">Collects lead details and urgency</li>
+          </ul>
+        </div>
+        <div class="card pad">
+          <h3 data-i18n="solutions.calendar.title">Booking & Reminders</h3>
+          <ul class="list">
+            <li data-i18n="solutions.calendar.li1">Calendly setup and branding</li>
+            <li data-i18n="solutions.calendar.li2">SMS/email reminders</li>
+            <li data-i18n="solutions.calendar.li3">Two‑way calendar sync</li>
+          </ul>
+        </div>
+        <div class="card pad">
+          <h3 data-i18n="solutions.automation.title">Workflow Automation</h3>
+          <ul class="list">
+            <li data-i18n="solutions.automation.li1">Intake forms → CRM</li>
+            <li data-i18n="solutions.automation.li2">Automatic follow‑ups</li>
+            <li data-i18n="solutions.automation.li3">Reports to your inbox</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS / INDUSTRIES -->
+    <section class="container" style="padding:18px 0">
+      <div class="grid cols-2">
+        <div class="card pad">
+          <h2 data-i18n="benefits.title">Benefits</h2>
+          <ul class="list">
+            <li data-i18n="benefits.li1">More bookings without hiring</li>
+            <li data-i18n="benefits.li2">Patients get answers instantly</li>
+            <li data-i18n="benefits.li3">Staff time back for high‑value work</li>
+            <li data-i18n="benefits.li4">Clear ROI and conversion analytics</li>
+          </ul>
+        </div>
+        <div class="card pad">
+          <h2 data-i18n="industries.title">Industries we serve</h2>
+          <p data-i18n="industries.copy">Optimized for clinics and local services. A popular starting point:</p>
+          <div class="feature">
+            <h3 data-i18n="industries.dental.title">Dental Clinics</h3>
+            <p data-i18n="industries.dental.copy">Triage questions, pre‑qualify patients, and fill the calendar automatically.</p>
+            <a class="btn small" href="#book" data-i18n="cta.bookNow">Book a demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="container" style="padding:18px 0">
+      <div class="card pad">
+        <h2 data-i18n="how.title">How we work</h2>
+        <ol class="list">
+          <li data-i18n="how.step1">15‑min discovery call: goals, systems, languages</li>
+          <li data-i18n="how.step2">Implementation: SupportBot + booking + automations</li>
+          <li data-i18n="how.step3">Go‑live in ~7–10 days with training</li>
+          <li data-i18n="how.step4">Ongoing optimisation and monthly reporting</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container" style="padding:18px 0">
+      <h2 data-i18n="faq.title">FAQ</h2>
+      <div class="grid">
+        <details class="faq-item"><summary data-i18n="faq.q1">Do you support multiple languages?</summary><p data-i18n="faq.a1">Yes—English, Lithuanian, Latvian, Estonian, and Russian for both the site and SupportBot prompts.</p></details>
+        <details class="faq-item"><summary data-i18n="faq.q2">How fast can we launch?</summary><p data-i18n="faq.a2">Most clinics go live within 7–10 days after the discovery call.</p></details>
+        <details class="faq-item"><summary data-i18n="faq.q3">What tools do you use?</summary><p data-i18n="faq.a3">We integrate best‑in‑class tools like Crisp for chat and Calendly for scheduling, plus your CRM.</p></details>
+        <details class="faq-item"><summary data-i18n="faq.q4">Is my data safe?</summary><p data-i18n="faq.a4">We follow GDPR best practices and configure data retention in your tools.</p></details>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="book" class="container" style="padding:18px 0">
+      <div class="card pad">
+        <h2 data-i18n="book.title">Book a call</h2>
+        <p data-i18n="book.copy">Pick a time that works for you. No commitment.</p>
+        <!-- Calendly inline embed -->
+        <div class="calendly-inline-widget" data-url="https://calendly.com/aa-solutions-global/dental-hygiene" style="min-width:320px;height:720px"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" style="padding:18px 0">
+      <div class="contact">
+        <div class="card pad">
+          <h2 data-i18n="contact.title">Contact</h2>
+          <form id="contactForm" novalidate>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="name" data-i18n="form.name">Name</label>
+                <input id="name" name="name" required placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <label for="message" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" required placeholder="How can we help?"></textarea>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:16px">
+              <button class="btn" type="submit" data-i18n="form.send">Send</button>
+              <div id="formNote" style="color:var(--muted);font-size:14px"></div>
+            </div>
+          </form>
+        </div>
+        <div class="card pad">
+          <h2 data-i18n="contact.alt">Prefer email or phone?</h2>
+          <p style="margin:6px 0"><strong>Email:</strong> <a href="mailto:aa.solutions.global@gmail.com">aa.solutions.global@gmail.com</a></p>
+          <p style="margin:6px 0"><strong>Phone:</strong> <a href="tel:+37063385845">+370 633 85845</a></p>
+          <p style="margin-top:14px" data-i18n="contact.note">We reply within one business day.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> A&A Solutions</div>
+      <div style="display:flex;gap:10px">
+        <a class="btn small secondary" href="#solutions" data-i18n="cta.viewSolutions">View solutions</a>
+        <a class="btn small" href="#book" data-i18n="cta.book">Book appointment</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky book button (placed right-bottom, slightly above Crisp) -->
+  <div class="sticky-book">
+    <a class="btn" id="bookSticky" href="#book" aria-label="Book appointment">
+      <!-- calendar icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9.5h17M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-i18n="cta.book">Book appointment</span>
+    </a>
+  </div>
+
+  <!-- Calendly script (for inline widget & popup) -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <script>
+    // ===== UTIL =====
+    const $ = (q, ctx=document) => ctx.querySelector(q);
+    const $$ = (q, ctx=document) => Array.from(ctx.querySelectorAll(q));
+
+    // ===== YEAR =====
+    $('#year').textContent = new Date().getFullYear();
+
+    // ===== SIMPLE I18N =====
+    const i18n = {
+      en: {
+        'label.language':'Language',
+        'cta.book':'Book appointment',
+        'cta.bookNow':'Book a demo',
+        'cta.contact':'Contact us',
+        'cta.viewSolutions':'View solutions',
+        'hero.pill':'Built for Baltic SMEs',
+        'hero.title':'AI that turns browsers into bookings',
+        'hero.copy':'We deploy smart SupportBots, frictionless scheduling, and automation so clinics and service businesses grow with less effort.',
+        'hero.demoTitle':'What we set up for you',
+        'kpi.leads':'More inbound leads',
+        'kpi.availability':'Instant patient replies',
+        'kpi.admin':'Less admin time',
+        'features.bot':'Answers questions, captures leads, and hands off to humans when needed.',
+        'features.calendarTitle':'Smart Calendar',
+        'features.calendar':'Patients book in seconds; reminders reduce no‑shows.',
+        'features.automationTitle':'Automation',
+        'features.automation':'From intake to follow‑ups—repeat tasks handled automatically.',
+        'features.analytics':'See conversion rates and ROI at a glance.',
+        'solutions.title':'Solutions',
+        'solutions.copy':'Launch in days, not months. Each package is tailored for Baltic languages and regulations.',
+        'solutions.bot.title':'AI SupportBot',
+        'solutions.bot.li1':'Trains on your website and docs',
+        'solutions.bot.li2':'Answers pricing, services, directions',
+        'solutions.bot.li3':'Collects lead details and urgency',
+        'solutions.calendar.title':'Booking & Reminders',
+        'solutions.calendar.li1':'Calendly setup and branding',
+        'solutions.calendar.li2':'SMS/email reminders',
+        'solutions.calendar.li3':'Two‑way calendar sync',
+        'solutions.automation.title':'Workflow Automation',
+        'solutions.automation.li1':'Intake forms → CRM',
+        'solutions.automation.li2':'Automatic follow‑ups',
+        'solutions.automation.li3':'Reports to your inbox',
+        'benefits.title':'Benefits',
+        'benefits.li1':'More bookings without hiring',
+        'benefits.li2':'Patients get answers instantly',
+        'benefits.li3':'Staff time back for high‑value work',
+        'benefits.li4':'Clear ROI and conversion analytics',
+        'industries.title':'Industries we serve',
+        'industries.copy':'Optimized for clinics and local services. A popular starting point:',
+        'industries.dental.title':'Dental Clinics',
+        'industries.dental.copy':'Triage questions, pre‑qualify patients, and fill the calendar automatically.',
+        'how.title':'How we work',
+        'how.step1':'15‑min discovery call: goals, systems, languages',
+        'how.step2':'Implementation: SupportBot + booking + automations',
+        'how.step3':'Go‑live in ~7–10 days with training',
+        'how.step4':'Ongoing optimisation and monthly reporting',
+        'faq.title':'FAQ',
+        'faq.q1':'Do you support multiple languages?',
+        'faq.a1':'Yes—English, Lithuanian, Latvian, Estonian, and Russian for both the site and SupportBot prompts.',
+        'faq.q2':'How fast can we launch?',
+        'faq.a2':'Most clinics go live within 7–10 days after the discovery call.',
+        'faq.q3':'What tools do you use?',
+        'faq.a3':'We integrate best‑in‑class tools like Crisp for chat and Calendly for scheduling, plus your CRM.',
+        'faq.q4':'Is my data safe?',
+        'faq.a4':'We follow GDPR best practices and configure data retention in your tools.',
+        'book.title':'Book a call',
+        'book.copy':'Pick a time that works for you. No commitment.',
+        'contact.title':'Contact',
+        'contact.alt':'Prefer email or phone?',
+        'contact.note':'We reply within one business day.',
+        'form.name':'Name',
+        'form.message':'Message',
+        'form.send':'Send'
+      },
+      lt: {
+        'label.language':'Kalba',
+        'cta.book':'Rezervuoti laiką',
+        'cta.bookNow':'Užsisakyti demonstraciją',
+        'cta.contact':'Susisiekite',
+        'cta.viewSolutions':'Sprendimai',
+        'hero.pill':'Sukurta Baltijos SVV',
+        'hero.title':'DI, kuris lankytojus paverčia rezervacijomis',
+        'hero.copy':'Diegiame išmanius pokalbių botus, patogų rezervavimą ir automatizavimą, kad klinikos augtų su mažiau pastangų.',
+        'hero.demoTitle':'Ką įdiegiame',
+        'kpi.leads':'Daugiau užklausų',
+        'kpi.availability':'Atsakymai pacientams 24/7',
+        'kpi.admin':'Mažiau administravimo',
+        'features.bot':'Atsako į klausimus, renka užklausas ir perduoda žmogui kai reikia.',
+        'features.calendarTitle':'Išmanus kalendorius',
+        'features.calendar':'Pacientai rezervuoja per kelias sek.; priminimai mažina neatvykimus.',
+        'features.automationTitle':'Automatizavimas',
+        'features.automation':'Nuo anketų iki priminimų – pasikartojantys darbai atliekami automatiškai.',
+        'features.analytics':'Matykite konversijas ir IG akimirksniu.',
+        'solutions.title':'Sprendimai',
+        'solutions.copy':'Startas per kelias dienas. Pritaikyta Baltijos kalboms ir taisyklėms.',
+        'solutions.bot.title':'DI pokalbių botas',
+        'solutions.bot.li1':'Mokomas iš jūsų svetainės ir dokumentų',
+        'solutions.bot.li2':'Atsako apie kainas, paslaugas, atvykimą',
+        'solutions.bot.li3':'Surinka kontaktus ir skubumą',
+        'solutions.calendar.title':'Rezervacijos ir priminimai',
+        'solutions.calendar.li1':'Sutvarkome Calendly ir prekės ženklą',
+        'solutions.calendar.li2':'SMS/el. pašto priminimai',
+        'solutions.calendar.li3':'Dvipusė sinchronizacija',
+        'solutions.automation.title':'Darbų automatizavimas',
+        'solutions.automation.li1':'Anketos → CRM',
+        'solutions.automation.li2':'Automatiniai priminimai ir sekimas',
+        'solutions.automation.li3':'Ataskaitos el. paštu',
+        'benefits.title':'Privalumai',
+        'benefits.li1':'Daugiau rezervacijų be papildomų etatų',
+        'benefits.li2':'Pacientai atsakymus gauna iškart',
+        'benefits.li3':'Darbuotojų laikas – svarbiausiems darbams',
+        'benefits.li4':'Aiški IG ir konversijų analitika',
+        'industries.title':'Kam skirta',
+        'industries.copy':'Optimizuota klinikoms ir vietinėms paslaugoms. Populiari pradžia:',
+        'industries.dental.title':'Odontologijos klinikos',
+        'industries.dental.copy':'Klausimų rūšiavimas, paciento kvalifikacija ir automatinis kalendoriaus pildymas.',
+        'how.title':'Kaip dirbame',
+        'how.step1':'15 min. pokalbis: tikslai, sistemos, kalbos',
+        'how.step2':'Diegimas: botas + rezervacijos + automatizavimas',
+        'how.step3':'Startas per ~7–10 d. su apmokymais',
+        'how.step4':'Tęstinė optimizacija ir mėn. ataskaitos',
+        'faq.title':'DUK',
+        'faq.q1':'Ar palaikote kelias kalbas?',
+        'faq.a1':'Taip – EN, LT, LV, ET ir RU tiek svetainei, tiek botui.',
+        'faq.q2':'Per kiek paleidžiate?',
+        'faq.a2':'Dauguma klinikų startuoja per 7–10 dienų po pokalbio.',
+        'faq.q3':'Kokius įrankius naudojate?',
+        'faq.a3':'Integruojame Crisp pokalbiams ir Calendly rezervacijoms bei jūsų CRM.',
+        'faq.q4':'Ar duomenys saugūs?',
+        'faq.a4':'Laikomės BDAR praktikų ir sukonfigūruojame duomenų saugojimą.',
+        'book.title':'Suplanuokite skambutį',
+        'book.copy':'Pasirinkite patogų laiką. Jokio įsipareigojimo.',
+        'contact.title':'Kontaktai',
+        'contact.alt':'Patogiau el. paštu ar telefonu?',
+        'contact.note':'Atsakome per 1 darbo dieną.',
+        'form.name':'Vardas',
+        'form.message':'Žinutė',
+        'form.send':'Siųsti'
+      },
+      lv: {
+        'label.language':'Valoda',
+        'cta.book':'Pieteikt vizīti',
+        'cta.bookNow':'Rezervēt demonstrāciju',
+        'cta.contact':'Sazināties',
+        'cta.viewSolutions':'Risinājumi',
+        'hero.pill':'Radīts Baltijas MVU',
+        'hero.title':'AI, kas apmeklētājus pārvērš rezervācijās',
+        'hero.copy':'Ieviešam gudrus čatbotus, ērtu pierakstu un automatizāciju, lai klīnikas augtu ar mazāku piepūli.',
+        'hero.demoTitle':'Ko uzstādām',
+        'kpi.leads':'Vairāk ienākošo pieprasījumu',
+        'kpi.availability':'Atbildes pacientiem 24/7',
+        'kpi.admin':'Mazāk administrācijas',
+        'features.bot':'Atbild uz jautājumiem, apkopo pieprasījumus un nodod cilvēkam, kad nepieciešams.',
+        'features.calendarTitle':'Gudrs kalendārs',
+        'features.calendar':'Pacienti piesakās sekundēs; atgādinājumi samazina neierašanos.',
+        'features.automationTitle':'Automatizācija',
+        'features.automation':'No anketām līdz atgādinājumiem – rutīna notiek automātiski.',
+        'features.analytics':'Pārskats par konversijām un IA.',
+        'solutions.title':'Risinājumi',
+        'solutions.copy':'Startējam dažu dienu laikā. Pielāgots Baltijas valodām un regulām.',
+        'solutions.bot.title':'AI čatbots',
+        'solutions.bot.li1':'Apmācīts ar jūsu mājaslapu un dokumentiem',
+        'solutions.bot.li2':'Atbild par cenām, pakalpojumiem, atrašanu',
+        'solutions.bot.li3':'Vāc kontaktus un steidzamību',
+        'solutions.calendar.title':'Pieraksts un atgādinājumi',
+        'solutions.calendar.li1':'Iestatām Calendly un zīmolu',
+        'solutions.calendar.li2':'SMS/e‑pasta atgādinājumi',
+        'solutions.calendar.li3':'Divvirzienu sinhronizācija',
+        'solutions.automation.title':'Plūsmu automatizācija',
+        'solutions.automation.li1':'Anketas → CRM',
+        'solutions.automation.li2':'Automātiskas sekojošās ziņas',
+        'solutions.automation.li3':'Atskaites e‑pastā',
+        'benefits.title':'Ieguvumi',
+        'benefits.li1':'Vairāk pierakstu bez papildu darbiniekiem',
+        'benefits.li2':'Pacienti saņem atbildes uzreiz',
+        'benefits.li3':'Personāla laiks svarīgākajiem darbiem',
+        'benefits.li4':'Skaidra IA un konversiju analītika',
+        'industries.title':'Nozares',
+        'industries.copy':'Optimizēts klīnikām un vietējiem pakalpojumiem. Populārs sākums:',
+        'industries.dental.title':'Zobārstniecības klīnikas',
+        'industries.dental.copy':'Jautājumu šķirošana, pacientu kvalifikācija un automātisks kalendārs.',
+        'how.title':'Kā mēs strādājam',
+        'how.step1':'15 min. saruna: mērķi, sistēmas, valodas',
+        'how.step2':'Ieviešana: čatbots + pieraksts + automatizācija',
+        'how.step3':'Starts ~7–10 dienās ar apmācībām',
+        'how.step4':'Nepārtraukta optimizācija un mēneša atskaites',
+        'faq.title':'BUJ',
+        'faq.q1':'Vai atbalstāt vairākas valodas?',
+        'faq.a1':'Jā — EN, LT, LV, ET un RU gan lapai, gan čatbotam.',
+        'faq.q2':'Cik ātri varam sākt?',
+        'faq.a2':'Parasti 7–10 dienu laikā pēc iepazīšanās zvana.',
+        'faq.q3':'Kādus rīkus izmantojat?',
+        'faq.a3':'Integrējam Crisp čatiem un Calendly pierakstiem, kā arī jūsu CRM.',
+        'faq.q4':'Vai dati ir droši?',
+        'faq.a4':'Ievērojam GDPR un konfigurējam datu glabāšanu.',
+        'book.title':'Pierakstiet zvanu',
+        'book.copy':'Izvēlieties sev ērtu laiku. Bez saistībām.',
+        'contact.title':'Kontakti',
+        'contact.alt':'Vēlaties e‑pastu vai tālruni?',
+        'contact.note':'Atbildam 1 darba dienas laikā.',
+        'form.name':'Vārds',
+        'form.message':'Ziņa',
+        'form.send':'Sūtīt'
+      },
+      et: {
+        'label.language':'Keel',
+        'cta.book':'Broneeri aeg',
+        'cta.bookNow':'Broneeri demo',
+        'cta.contact':'Võta ühendust',
+        'cta.viewSolutions':'Lahendused',
+        'hero.pill':'Loodud Balti VKEdele',
+        'hero.title':'Tehisaru, mis muudab külastajad broneeringuteks',
+        'hero.copy':'Seadistame nutikad vestlusrobotid, lihtsa broneerimise ja automatiseerimise, et kliinikud kasvaksid väiksema pingutusega.',
+        'hero.demoTitle':'Mida seadistame',
+        'kpi.leads':'Rohkem pöördumisi',
+        'kpi.availability':'Vastused patsientidele 24/7',
+        'kpi.admin':'Vähem haldust',
+        'features.bot':'Vastab küsimustele, kogub kontakte ja annab vajadusel inimesele üle.',
+        'features.calendarTitle':'Tark kalender',
+        'features.calendar':'Patsiendid broneerivad sekunditega; meeldetuletused vähendavad puudumisi.',
+        'features.automationTitle':'Automatiseerimine',
+        'features.automation':'Alates ankeetidest kuni järelteadeten – korduv tööd on automaatsed.',
+        'features.analytics':'Konversioon ja ROI ühe pilguga.',
+        'solutions.title':'Lahendused',
+        'solutions.copy':'Käivitus päevadega. Kohandatud Balti keelte ja reeglitega.',
+        'solutions.bot.title':'AI vestlusrobot',
+        'solutions.bot.li1':'Õpetatud teie veebist ja dokumentidest',
+        'solutions.bot.li2':'Vastab hindade, teenuste ja asukoha kohta',
+        'solutions.bot.li3':'Kogub kontaktid ja kiiruse',
+        'solutions.calendar.title':'Broneeringud ja meeldetuletused',
+        'solutions.calendar.li1':'Seadistame Calendly ja brändi',
+        'solutions.calendar.li2':'SMS/e‑posti meeldetuletused',
+        'solutions.calendar.li3':'Kahepoolne sünkroonimine',
+        'solutions.automation.title':'Töövoo automatiseerimine',
+        'solutions.automation.li1':'Vormid → CRM',
+        'solutions.automation.li2':'Automaatsed järelteated',
+        'solutions.automation.li3':'Aruanded e‑posti',
+        'benefits.title':'Eelised',
+        'benefits.li1':'Rohkem broneeringuid ilma palkamiseta',
+        'benefits.li2':'Patsiendid saavad vastused kohe',
+        'benefits.li3':'Töötajate aeg kõrge väärtusega tööks',
+        'benefits.li4':'Selge ROI ja konversiooni analüütika',
+        'industries.title':'Tööstusharud',
+        'industries.copy':'Optimeeritud kliinikutele ja kohalikele teenustele. Populaarne algus:',
+        'industries.dental.title':'Hambakliinikud',
+        'industries.dental.copy':'Küsimuste sorteerimine, patsientide kvalifitseerimine ja automaatne kalender.',
+        'how.title':'Kuidas töötame',
+        'how.step1':'15-min tutvustuskõne: eesmärgid, süsteemid, keeled',
+        'how.step2':'Rakendamine: bot + broneeringud + automatiseerimine',
+        'how.step3':'Käivitus ~7–10 päevaga ja koolitus',
+        'how.step4':'Pidev optimeerimine ja kuuülevaated',
+        'faq.title':'KKK',
+        'faq.q1':'Kas toetate mitut keelt?',
+        'faq.a1':'Jah — EN, LT, LV, ET ja RU nii lehel kui ka botis.',
+        'faq.q2':'Kui kiiresti saab käivitada?',
+        'faq.a2':'Tavaliselt 7–10 päeva pärast tutvustust.',
+        'faq.q3':'Milliseid tööriistu kasutate?',
+        'faq.a3':'Integreerime Crispi vestluseks ja Calendly broneerimiseks ning teie CRM‑i.',
+        'faq.q4':'Kas andmed on turvalised?',
+        'faq.a4':'Järgime GDPR‑i ja seadistame andmete säilitamise.',
+        'book.title':'Broneeri kõne',
+        'book.copy':'Vali endale sobiv aeg. Kohustusteta.',
+        'contact.title':'Kontakt',
+        'contact.alt':'Eelistad e‑posti või telefoni?',
+        'contact.note':'Vastame ühe tööpäeva jooksul.',
+        'form.name':'Nimi',
+        'form.message':'Sõnum',
+        'form.send':'Saada'
+      },
+      ru: {
+        'label.language':'Язык',
+        'cta.book':'Записаться',
+        'cta.bookNow':'Заказать демо',
+        'cta.contact':'Связаться',
+        'cta.viewSolutions':'Решения',
+        'hero.pill':'Для МСП Балтии',
+        'hero.title':'ИИ, который превращает визиты в записи',
+        'hero.copy':'Мы внедряем умных ботов, удобное бронирование и автоматизацию, чтобы клиники росли с меньшими затратами.',
+        'hero.demoTitle':'Что мы настраиваем',
+        'kpi.leads':'Больше входящих заявок',
+        'kpi.availability':'Ответы пациентам 24/7',
+        'kpi.admin':'Меньше рутины',
+        'features.bot':'Отвечает на вопросы, собирает лиды и передает оператору при необходимости.',
+        'features.calendarTitle':'Умный календарь',
+        'features.calendar':'Пациенты записываются за секунды; напоминаия снижают неявки.',
+        'features.automationTitle':'Автоматизация',
+        'features.automation':'От анкет до рассылок — повторяемое делается автоматически.',
+        'features.analytics':'Конверсия и ROI наглядно.',
+        'solutions.title':'Решения',
+        'solutions.copy':'Запуск за дни, а не месяцы. С учетом языков и норм Балтии.',
+        'solutions.bot.title':'AI‑чатбот',
+        'solutions.bot.li1':'Обучение на вашем сайте и документах',
+        'solutions.bot.li2':'Ответы о ценах, услугах, маршруте',
+        'solutions.bot.li3':'Сбор контактов и срочности',
+        'solutions.calendar.title':'Запись и напоминания',
+        'solutions.calendar.li1':'Настроим Calendly и брендинг',
+        'solutions.calendar.li2':'SMS/e‑mail напоминания',
+        'solutions.calendar.li3':'Двусторонняя синхронизация',
+        'solutions.automation.title':'Автоматизация процессов',
+        'solutions.automation.li1':'Формы → CRM',
+        'solutions.automation.li2':'Авто‑follow‑up',
+        'solutions.automation.li3':'Отчеты на почту',
+        'benefits.title':'Преимущества',
+        'benefits.li1':'Больше записей без найма',
+        'benefits.li2':'Пациенты получают ответы сразу',
+        'benefits.li3':'Время персонала — на важные задачи',
+        'benefits.li4':'Понятная аналитика и ROI',
+        'industries.title':'Отрасли',
+        'industries.copy':'Оптимизировано для клиник и локальных сервисов. Популярный старт:',
+        'industries.dental.title':'Стоматологические клиники',
+        'industries.dental.copy':'Классификация вопросов, квалификация пациентов и автозаполнение календаря.',
+        'how.title':'Как мы работаем',
+        'how.step1':'15‑мин звонок: цели, системы, языки',
+        'how.step2':'Внедрение: бот + запись + автоматизация',
+        'how.step3':'Запуск за ~7–10 дней с обучением',
+        'how.step4':'Постоянная оптимизация и месячные отчеты',
+        'faq.title':'Вопросы и ответы',
+        'faq.q1':'Поддерживаете ли вы несколько языков?',
+        'faq.a1':'Да — EN, LT, LV, ET и RU для сайта и бота.',
+        'faq.q2':'Как быстро можно запуститься?',
+        'faq.a2':'Обычно в течение 7–10 дней после созвона.',
+        'faq.q3':'Какие инструменты вы используете?',
+        'faq.a3':'Crisp для чата и Calendly для записи, а также ваш CRM.',
+        'faq.q4':'Данные в безопасности?',
+        'faq.a4':'Следуем GDPR и настраиваем хранение данных.',
+        'book.title':'Запишитесь на звонок',
+        'book.copy':'Выберите удобное время. Без обязательств.',
+        'contact.title':'Контакты',
+        'contact.alt':'Проще по e‑mail или телефону?',
+        'contact.note':'Отвечаем в течение одного рабочего дня.',
+        'form.name':'Имя',
+        'form.message':'Сообщение',
+        'form.send':'Отправить'
+      }
+    };
+
+    const langEl = $('#lang');
+    const applyLang = (code) => {
+      const dict = i18n[code] || i18n.en;
+      $$('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if(dict[k]) el.textContent = dict[k];
+      });
+      document.documentElement.lang = code;
+      localStorage.setItem('lang', code);
+    };
+
+    // Load saved or detect language
+    const saved = localStorage.getItem('lang');
+    const browserLang = (navigator.language || 'en').slice(0,2);
+    const initial = saved || (['en','lt','lv','et','ru'].includes(browserLang) ? browserLang : 'en');
+    langEl.value = initial;
+    applyLang(initial);
+    langEl.addEventListener('change', e => applyLang(e.target.value));
+
+    // ===== CONTACT FORM (mailto fallback) =====
+    $('#contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('#name').value.trim();
+      const email = $('#email').value.trim();
+      const message = $('#message').value.trim();
+      if(!name || !email || !message){
+        $('#formNote').textContent = 'Please fill all fields.';
+        return;
+      }
+      const subject = encodeURIComponent('Inquiry from A&A Solutions website');
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:aa.solutions.global@gmail.com?subject=${subject}&body=${body}`;
+      $('#formNote').textContent = 'Opening your email app…';
+    });
+
+    // ===== BOOK BUTTON (popup option) =====
+    const bookUrl = 'https://calendly.com/aa-solutions-global/dental-hygiene';
+    const openCalendly = (e) => {
+      if(window.Calendly){
+        e.preventDefault();
+        window.Calendly.initPopupWidget({ url: bookUrl });
+      }
+    };
+    $('#bookTop').addEventListener('click', openCalendly);
+    $('#bookSticky').addEventListener('click', openCalendly);
+  </script>
+
+  <!-- Crisp Chat (uses your provided Website ID) -->
+  <script type="text/javascript">
+    window.$crisp=[];window.CRISP_WEBSITE_ID="de7ac105-16b8-4efe-b04c-22cde0a54dc7";
+    (function(){
+      var d=document,s=d.createElement("script");
+      s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);
+    })();
+  </script>
+</body>
+</html>
